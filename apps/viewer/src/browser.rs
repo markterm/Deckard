@@ -414,16 +414,7 @@ impl Browser {
             C::Attribute(_, i) => {
                 BrowseAct::Characters(i.and_then(|i| self.results.characters.get(i).map(|c| c.0.clone())).into_iter().collect())
             }
-            C::Focus(by) => BrowseAct::Focus(match self.selected {
-                Some(i) => (i as i64 + by).max(0) as usize,
-                None => {
-                    if by >= 0 {
-                        (by - 1).max(0) as usize
-                    } else {
-                        0
-                    }
-                }
-            }),
+            C::Focus(by) => BrowseAct::Focus((focus as i64 + by).max(0) as usize),
             C::Load => BrowseAct::Load(focus, None),
             C::ToggleFavorites => BrowseAct::Favorites(!q.favorites),
             C::Prehear => BrowseAct::Prehear(focus),
